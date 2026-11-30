@@ -61,7 +61,7 @@ virtual-profile catalogue after discovery even if the first snapshot is empty. H
 responses are cached, so skipping these notifications can leave the UI displaying a stale empty
 board.
 
-The SDK packages are pinned to `3.0.4` in `Directory.Packages.props`. The manifest and
+The SDK packages are pinned to `3.0.5` in `Directory.Packages.props`. The manifest and
 `macrodeck-build.json` currently declare `win-x64` only; keep those declarations aligned if another
 platform is added. The project `AssemblyName`, manifest entrypoint and publish output must also stay
 aligned.
@@ -132,12 +132,13 @@ A change is not done until all six hold:
 Report the result of this gate with every change: which version of the guidelines was checked (the
 `X-Creator-Guidelines-Version` response header), and whether each of the six points holds.
 
-The v7 Creator Guidelines prohibit bundling precompiled third-party assemblies, while the supported
-`macrodeck-plugin build` output currently includes runtime DLLs from NuGet references such as NAudio
-and Serilog. Treat Store publication as blocked until Macro Deck clarifies whether these
-NuGet-sourced runtime assemblies are exempt. Also complete the matching Creator Portal AI declaration
-add the Store badge to the README, and provide an actual-use screenshot before submitting this visual
-plugin.
+The v7 Creator Guidelines prohibit precompiled third-party assemblies checked directly into the
+source repository when their origin cannot be verified. A Macro Deck maintainer clarified in
+[Macro-Deck-App/Macro-Deck#1916](https://github.com/Macro-Deck-App/Macro-Deck/issues/1916) that
+runtime assemblies from declared NuGet dependencies are allowed in the published plugin package.
+Continue to reference dependencies through public NuGet packages and do not check their compiled
+assemblies into the repository. Also complete the matching Creator Portal AI declaration, add the
+Store badge to the README, and provide an actual-use screenshot before submitting this visual plugin.
 
 ## The rules that make a plugin clean
 

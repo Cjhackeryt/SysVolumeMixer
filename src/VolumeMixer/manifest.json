@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "com.cjhackeryt.sysvolumemixer",
   "name": "SysVolumeMixer",
-  "version": "26.11.22",
+  "version": "26.11.30",
   "description": "A Windows per-application volume mixer for Macro Deck.",
   "icon": "Assets/icon.svg",
   "entrypoints": {

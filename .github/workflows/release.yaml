@@ -15,4 +15,4 @@ jobs:
       source: src/VolumeMixer
       build-per-platform: true
       # Match the SDK pin.
-      cli-version: 3.0.4
+      cli-version: 3.0.5

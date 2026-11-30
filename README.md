@@ -110,7 +110,7 @@ macrodeck-plugin inspect --artifact artifacts\<plugin-id>-<version>-win-x64.macr
 The plugin is framework-dependent and uses the .NET 10 runtime shipped with Macro Deck. Release
 artifacts must be built with `macrodeck-plugin build`; a regular `dotnet build -c Release` does not
 create the manifest's `runtimes\win-x64` entrypoint. `Directory.Packages.props` currently pins all
-Macro Deck packages to `3.0.4`.
+Macro Deck packages to `3.0.5`.
 
 ## Dependencies
 

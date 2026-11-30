@@ -388,8 +388,11 @@ macrodeck-plugin inspect --artifact ./artifacts/<id>-<version>.macroDeckPlugin
 `build` reads `macrodeck-build.json`, publishes each runtime identifier the manifest declares into its
 `runtimes/<rid>/` slot and packs the result. `--rid <rid>` builds one platform, for a CI matrix job.
 
-The Release workflow sets `build-per-platform: true` because this plugin's actions are Windows-only;
-otherwise its test suite runs on the reusable workflow's Linux cross-build runner.
+The Release workflow leaves `build-per-platform` off because this plugin is a managed .NET project
+that can cross-publish its Windows runtime from Linux. The workflow builds and tests the solution in
+a separate Windows job before publishing, and the reusable workflow runs the stub host on Windows for
+the declared `win-x64` entrypoint. This avoids the merge job, whose artifact download flattens a
+single platform artifact.
 
 A `dotnet build -c Release` output is *not* packable: the manifest points at `runtimes/<rid>/`, which
 only `build` assembles, so `validate`/`pack` against `bin/Release/net10.0` fails on a missing entrypoint.

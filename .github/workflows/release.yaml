@@ -5,7 +5,29 @@ on:
     types: [published]
 
 jobs:
+  test:
+    name: Build and test on Windows
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build VolumeMixer.slnx -c Release -warnaserror
+
+      - name: Test
+        run: dotnet test VolumeMixer.slnx -c Release --no-build
+
   publish:
+    needs: test
     uses: Macro-Deck-App/GitHub-Actions/.github/workflows/publish-plugin.yml@v1
     permissions:
       contents: read
@@ -13,6 +35,6 @@ jobs:
     with:
       version: ${{ github.event.release.tag_name }}
       source: src/VolumeMixer
-      build-per-platform: true
+      run-tests: false
       # Match the SDK pin.
       cli-version: 3.0.5
